@@ -9,8 +9,9 @@
     button.type = 'button';
     button.className = 'ms-theme-toggle';
     const label = () => {
-      button.textContent = dark() ? 'Light' : 'Dark';
-      button.setAttribute('aria-label', `Switch to ${dark() ? 'light' : 'dark'} mode`);
+      const es = root.lang.startsWith('es');
+      button.textContent = dark() ? (es ? 'Claro' : 'Light') : (es ? 'Oscuro' : 'Dark');
+      button.setAttribute('aria-label', es ? `Cambiar a modo ${dark() ? 'claro' : 'oscuro'}` : `Switch to ${dark() ? 'light' : 'dark'} mode`);
     };
     const flip = () => {
       if (dark()) delete root.dataset.theme; else root.dataset.theme = 'dark';

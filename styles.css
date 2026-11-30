@@ -147,7 +147,8 @@ header {
   color: var(--red);
 }
 
-.header-write {
+.header-write,
+.header-lang {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -160,7 +161,12 @@ header {
   text-decoration: none;
 }
 
-.header-write:hover {
+.header-lang {
+  color: var(--soft);
+}
+
+.header-write:hover,
+.header-lang:hover {
   color: var(--red);
 }
 
@@ -1928,32 +1934,37 @@ footer a {
 @media (max-width: 640px) {
   header {
     padding: 8px 0;
-    gap: 8px;
+    gap: 5px;
     flex-wrap: nowrap;
   }
 
   .wordmark img {
-    width: 48px;
+    width: 34px;
+    flex: none;
   }
 
   .wordmark {
-    font-size: 10.5px;
-    letter-spacing: 0.03em;
-    gap: 6px;
+    min-width: 0;
+    font-size: 9.5px;
+    letter-spacing: 0.015em;
+    gap: 4px;
     white-space: nowrap;
   }
 
-  .header-write {
-    font-size: 11px;
-    letter-spacing: 0.05em;
-    padding: 0 4px;
+  .header-write,
+  .header-lang {
+    flex: none;
+    font-size: 10px;
+    letter-spacing: 0.03em;
+    padding: 0 2px;
     white-space: nowrap;
   }
 
   /* The switch keeps its disc and its spoken label; the word gives its room to the wordmark. */
   .ms-theme-toggle {
+    flex: none;
     font-size: 0;
-    min-width: 44px;
+    min-width: 32px;
     justify-content: center;
   }
 

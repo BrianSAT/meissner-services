@@ -32,14 +32,15 @@
   if (!form || !what || !pay || !tools || !timing || !send) return;
   form.addEventListener('submit', (e) => e.preventDefault());
 
+  const es = root.lang.startsWith('es');
   const buildMail = () => {
     const lines = [];
     const w = what.value.trim().replace(/\r?\n/g, '\r\n'), p = pay.value.trim(), t = tools.value.trim();
-    if (w) lines.push('What would help: ' + w);
-    if (p) lines.push("What I'd pay: " + p);
-    if (t) lines.push("Tools I'd like you to use: " + t);
-    if (timing.value) lines.push('Timing: ASAP (I picked: ' + timing.value + ')');
-    send.href = 'mailto:team@meissner.services?subject=' + encodeURIComponent('A job for the team') +
+    if (w) lines.push((es ? 'En qué podemos ayudar: ' : 'What would help: ') + w);
+    if (p) lines.push((es ? 'Lo que pagaría: ' : "What I'd pay: ") + p);
+    if (t) lines.push((es ? 'Herramientas que me gustaría usar: ' : "Tools I'd like you to use: ") + t);
+    if (timing.value) lines.push(es ? 'Para cuándo: Lo antes posible (elegí: ' + timing.value + ')' : 'Timing: ASAP (I picked: ' + timing.value + ')');
+    send.href = 'mailto:team@meissner.services?subject=' + encodeURIComponent(es ? 'Un trabajo para el equipo' : 'A job for the team') +
       '&body=' + encodeURIComponent(lines.join('\r\n'));
   };
   const grow = () => {
@@ -118,7 +119,7 @@
   });
   const showFace = () => {
     face.classList.toggle('is-empty', !timing.value);
-    card.textContent = timing.value ? 'ASAP' : timing.options[0].textContent;
+    card.textContent = timing.value ? (es ? 'Lo antes posible' : 'ASAP') : timing.options[0].textContent;
   };
   showFace();
   timing.hidden = true;

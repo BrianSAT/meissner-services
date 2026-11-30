@@ -128,6 +128,8 @@
 .fl-svg .glow { fill: url(#fl-stage-aura); stroke: var(--f-lit); stroke-width: 6; stroke-opacity: .16; opacity: 0; transition: opacity .38s }
 .fl-svg .in { fill: var(--f-in); stroke: var(--f-rule); stroke-width: 1.1 }
 .fl-svg .lb { fill: var(--f-ink); font-size: 15px; font-weight: 700 }
+:lang(es) .fl-svg .lb { font-size: 13.5px }
+:lang(es) .fl-svg .cl { font-size: 13px }
 .fl-svg .sm { fill: var(--f-soft); font-size: 13px }
 .fl-svg .mid { text-anchor: middle }
 .fl-svg .ln { fill: none; stroke: var(--f-ink); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round }

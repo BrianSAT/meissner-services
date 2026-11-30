@@ -7,10 +7,13 @@ const FLOW_ART = (() => {
   const at = (x, y) => (y >= 35 ? 2 : 0) + (x >= 56 ? 1 : 0); // which jigsaw piece holds this point
   const letters = 'ABCDEFGHJKLMNPRSTVW';
   const flowPos = (i) => (i < 3 ? [6 + i * 36, 10] : [78 - (i - 3) * 36, 44]);
+  const es = document.documentElement.lang.startsWith('es');
   const jobs = [
     {
       crews: ['Words', 'Design', 'Build'],
+      crewsEs: ['Texto', 'Diseño', 'Código'],
       title: 'A landing page for my new product',
+      titleEs: 'Una página de lanzamiento para mi producto',
       start: { acc: 0, left: true },
       art: ({ acc, left }) => {
         const p = left ? 6 : 62, t = left ? 56 : 6;
@@ -21,6 +24,7 @@ const FLOW_ART = (() => {
           [[37, 46], [42, 42], [47, 30]].map(([y, w]) => rect('ks', t, y, w, 2.5, 1)).join('') + rect('c' + acc, t, 54, 28, 9, 4.5);
       },
       asks: { side: ['Move the photo across', 'Flip the layout'], acc: ['Try a different color', 'Match our brand color'] },
+      asksEs: { side: ['Pasen la foto al otro lado', 'Inviertan el diseño'], acc: ['Prueben otro color', 'Usen el color de nuestra marca'] },
       change: (s, k) => {
         if (k === 'side') return { s: { ...s, left: !s.left }, key: 'side' + !s.left, piece: 0 };
         const acc = [0, 1, 2].filter((a) => a !== s.acc)[R(2)];
@@ -29,8 +33,11 @@ const FLOW_ART = (() => {
     },
     {
       crews: ['Search', 'Check', 'List'],
+      crewsEs: ['Buscar', 'Revisar', 'Lista'],
       title: 'A candidate list',
+      titleEs: 'Una lista de candidatos',
       asks: { row: ['Swap one candidate out', 'Find someone more senior', 'Drop one we already know'] },
+      asksEs: { row: ['Cambien a un candidato', 'Busquen a alguien con más experiencia', 'Quiten a uno que ya conocemos'] },
       start: { rows: [{ l: 'M', a: 56, b: 30 }, { l: 'R', a: 46, b: 38 }, { l: 'T', a: 34, b: 24 }] },
       art: ({ rows }) => rect('kp', 0, 0, 112, 70) + rows.map((r, i) => {
         const y = 3 + i * 22.5;
@@ -45,10 +52,13 @@ const FLOW_ART = (() => {
     },
     {
       crews: ['Map', 'Build', 'Test'],
+      crewsEs: ['Flujo', 'Código', 'Probar'],
       title: 'A new workflow for my clients',
+      titleEs: 'Un nuevo flujo de trabajo para mis clientes',
       start: { steps: [0, 1, 3, 2] },
       // The steps carry no text to redraw, so "Edit the text" rides with a swap.
       asks: { add: ['Link our Slack', 'Add an approval step', 'Add a reminder email'], swap: ['Move sign-off earlier', 'Swap those two steps', 'Edit the text'] },
+      asksEs: { add: ['Conéctenlo con nuestro Slack', 'Agreguen un paso de aprobación', 'Agreguen un correo de recordatorio'], swap: ['Adelanten el visto bueno', 'Intercambien esos dos pasos', 'Ajusten el texto'] },
       art: ({ steps }) => {
         let out = rect('kp', 0, 0, 112, 70), d = '';
         steps.forEach((c, i) => {
@@ -76,8 +86,11 @@ const FLOW_ART = (() => {
     },
     {
       crews: ['Plan', 'Build', 'Test'],
+      crewsEs: ['Plan', 'Código', 'Probar'],
       title: 'A schedule manager',
+      titleEs: 'Un organizador de horarios',
       asks: { move: ['Move one to another day', 'Spread the week out', 'Clear that day a little'] },
+      asksEs: { move: ['Pasen uno a otro día', 'Distribuyan mejor la semana', 'Despejen un poco ese día'] },
       start: { blocks: [{ d: 0, s: 0, n: 2, c: 0 }, { d: 1, s: 2, n: 2, c: 1 }, { d: 2, s: 1, n: 1, c: 3 }, { d: 3, s: 0, n: 3, c: 2 }, { d: 4, s: 2, n: 1, c: 0 }] },
       art: ({ blocks }) => {
         let out = rect('kp', 0, 0, 112, 70), d = '';
@@ -99,8 +112,11 @@ const FLOW_ART = (() => {
     },
     {
       crews: ['Sort', 'Clear', 'File'],
+      crewsEs: ['Orden', 'Filtro', 'Cierre'],
       title: 'Digital cleanup',
+      titleEs: 'Orden y limpieza digital',
       asks: { fold: ['Add a folder for taxes', 'Split out the photos', 'Replace the old archive'] },
+      asksEs: { fold: ['Agreguen una carpeta para impuestos', 'Separen las fotos', 'Reemplacen el archivo viejo'] },
       start: { f: [0, 1, 2, 3] },
       art: ({ f }) => rect('kp', 0, 0, 112, 70) + f.map((c, i) => {
         const x = 5 + i * 26.5;
@@ -116,6 +132,7 @@ const FLOW_ART = (() => {
       },
     },
   ];
+  if (es) jobs.forEach((j) => { j.crews = j.crewsEs; j.title = j.titleEs; j.asks = j.asksEs; });
   return { jobs };
 })();
 (() => {
@@ -128,9 +145,11 @@ const FLOW_ART = (() => {
     dial.addEventListener('close', () => { if (opener) opener.focus({ preventScroll: true }); });
     $('.fl-dial-close').addEventListener('click', () => dial.close());
     const copy = $('.fl-dial-copy');
+    const copyText = copy.textContent;
+    const copiedText = document.documentElement.lang.startsWith('es') ? 'Copiado' : 'Copied';
     copy.addEventListener('click', () => navigator.clipboard.writeText('(262) 315-2739').then(() => {
-      copy.textContent = 'Copied';
-      setTimeout(() => (copy.textContent = 'Copy number'), 2000);
+      copy.textContent = copiedText;
+      setTimeout(() => (copy.textContent = copyText), 2000);
     }, () => {}));
   }
   const flow = $('.flow'), svg = $('#fl-svg');
@@ -644,7 +663,7 @@ const FLOW_ART = (() => {
     const want = deal(job);
     let ch;
     do ch = jobs[job].change(state, want.k); while (ch.key === lastKey);
-    lastKey = ch.key; rounds++; roundEl.textContent = 'Round ' + rounds;
+    lastKey = ch.key; rounds++; roundEl.textContent = (document.documentElement.lang.startsWith('es') ? 'Ronda ' : 'Round ') + rounds;
     askSay(want.t);
     const i = ch.piece, c = CREW[i];
     if (still) { state = ch.s; draw(); tkTitle.textContent = want.t; answered = false; cardSync(); return; }
