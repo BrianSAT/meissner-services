@@ -1206,6 +1206,7 @@ h2 {
   letter-spacing: 0.13em;
   text-transform: uppercase;
   color: var(--soft);
+  text-wrap: balance;
 }
 
 .kind-list {
