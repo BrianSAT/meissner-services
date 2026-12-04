@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Multiply Academy or Meissner.Services: learn to run the AI, or hand us the job</title>
+  <meta name="description" content="A fair side-by-side. Multiply Academy trains your people to work with AI. Meissner.Services is the AI team that does the work. Multiply's side is in its own words." />
+  <link rel="icon" href="../brand/echo-slash.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../brand/fonts.css" />
+  <link rel="preload" href="../type/fraunces-roman.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../type/type.css" />
+  <link rel="stylesheet" href="../brand/tokens.css" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script src="../brand/theme.js"></script>
+  <style>
+    /* This page only. Two voices throughout: "they" (Multiply) in the olive echo, "we" in the red. */
+    :root { --they: #5f6d2f; --they-wash: color-mix(in srgb, #9AA570 22%, transparent); --we: var(--red); --we-wash: color-mix(in srgb, var(--red) 9%, transparent); }
+    :root[data-theme="dark"] { --they: #b9c68a; --they-wash: color-mix(in srgb, #9AA570 20%, transparent); --we: #ff5a73; --we-wash: color-mix(in srgb, var(--red) 24%, transparent); }
+    main { padding-bottom: 72px; }
+    section { padding: 34px 0 6px; }
+    .vs-lede { max-width: 56ch; margin: 0 0 18px; color: var(--soft); font-size: 18px; }
+    .vs-lede b { color: var(--ink); font-weight: 600; }
+    h1 { max-width: 15ch; }
+    h1 em, h2 em { font-style: italic; color: var(--we); }
+    .vs-sub { max-width: 60ch; color: var(--soft); margin: 0 0 18px; }
+
+    /* One job, two routes */
+    .race { border: 1px solid var(--rule); background: var(--paper); border-radius: var(--cut); padding: 14px 12px 12px; }
+    .race-tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+    .race-tabs button { flex: 1; min-height: 44px; border: 1px solid var(--rule); background: transparent; color: var(--soft); border-radius: 999px; font: 600 13px/1.2 var(--ms-font); --fvs: var(--fv-label); letter-spacing: .04em; cursor: pointer; }
+    .race-tabs button[aria-pressed="true"] { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+    .lanes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; }
+    .lane { position: relative; padding: 10px 8px 10px 24px; border-radius: 10px; }
+    .lane.they { background: var(--they-wash); }
+    .lane.we { background: var(--we-wash); }
+    .lane h3 { font: 700 11px/1.3 var(--ms-font); --fvs: var(--fv-label); letter-spacing: .12em; text-transform: uppercase; margin: 0 0 10px -14px; }
+    .lane.they h3 { color: var(--they); } .lane.we h3 { color: var(--we); }
+    .lane ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .lane li { position: relative; font-size: 14.5px; line-height: 1.3; min-height: 40px; }
+    .lane li small { display: block; color: var(--soft); font-size: 12.5px; }
+    /* the rail and its stops */
+    .lane ol::before { content: ""; position: absolute; left: 10px; top: 38px; bottom: 18px; width: 2px; background: var(--rule); }
+    .lane li::before { content: ""; position: absolute; left: -19px; top: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--paper); border: 2px solid var(--rule); transition: background .25s var(--ease), border-color .25s var(--ease), transform .35s var(--pop); }
+    .lane.they li.on::before { background: var(--they); border-color: var(--they); transform: scale(1.25); }
+    .lane.we li.on::before { background: var(--we); border-color: var(--we); transform: scale(1.25); }
+    .lane li.done { font-weight: 600; }
+    .lane li.done span::after { content: " ✓"; }
+    .race-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .tally { border-top: 1px solid var(--rule); padding-top: 8px; font-size: 13px; color: var(--soft); min-height: 58px; }
+    .tally b { display: block; font: 400 24px/1.1 var(--ms-font); --fvs: var(--fv-head); color: var(--ink); font-variant-numeric: tabular-nums; }
+    .race-again { margin-top: 10px; min-height: 44px; padding: 0 16px; border: 0; background: none; color: var(--we); font: 600 14px/1 var(--ms-font); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+    .fine { font-size: 13px; color: var(--soft); margin: 10px 0 0; max-width: 62ch; }
+
+    /* The chart */
+    .chart { display: grid; gap: 12px; margin-top: 8px; }
+    .row { border: 1px solid var(--rule); border-radius: var(--cut); background: var(--paper); overflow: hidden; }
+    .row > h3 { font: 700 11px/1.3 var(--ms-font); --fvs: var(--fv-label); letter-spacing: .12em; text-transform: uppercase; color: var(--soft); padding: 12px 14px 0; }
+    .cells { display: grid; grid-template-columns: 1fr; }
+    .cell { padding: 10px 14px 14px; border-left: 4px solid transparent; }
+    .cell.they { border-left-color: var(--they); }
+    .cell.we { border-left-color: var(--we); background: var(--we-wash); }
+    .cell .who { font: 700 11px/1.3 var(--ms-font); --fvs: var(--fv-label); letter-spacing: .1em; text-transform: uppercase; margin: 0 0 4px; }
+    .cell.they .who { color: var(--they); } .cell.we .who { color: var(--we); }
+    .cell p { margin: 0 0 6px; }
+    .cell q { quotes: "“" "”"; }
+    .cell .big { font: 400 21px/1.2 var(--ms-font); --fvs: var(--fv-head); margin-bottom: 6px; }
+    details.src { display: inline-block; font-size: 12.5px; color: var(--soft); }
+    details.src summary { display: inline-flex; align-items: center; min-height: 32px; padding: 0 10px; margin: 2px 0; border: 1px solid var(--rule); border-radius: 999px; cursor: pointer; list-style: none; font: 600 11px/1 var(--ms-font); --fvs: var(--fv-label); letter-spacing: .06em; }
+    details.src summary::-webkit-details-marker { display: none; }
+    details.src[open] summary { background: var(--they-wash); }
+    details.src span { display: block; padding: 4px 2px 2px; }
+    details.src a { color: var(--they); word-break: break-word; }
+    @media (min-width: 760px) {
+      .cells { grid-template-columns: 1fr 1fr; }
+      .lane li { font-size: 16px; }
+    }
+
+    /* Their numbers, your headcount */
+    .calc { border: 1px solid var(--rule); border-radius: var(--cut); background: var(--paper); padding: 16px 14px; }
+    .calc label { display: block; font-size: 15px; margin-bottom: 4px; }
+    .calc output.n { font: 400 30px/1 var(--ms-font); --fvs: var(--fv-head); color: var(--ink); }
+    .calc input[type=range] { width: 100%; height: 44px; accent-color: var(--they); margin: 2px 0 8px; }
+    .calc-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .calc-box { border-left: 4px solid var(--they); padding: 4px 0 4px 12px; }
+    .calc-box.we { border-left-color: var(--we); }
+    .calc-box dt { font-size: 13px; color: var(--soft); }
+    .calc-box dd { margin: 0 0 8px; font: 400 22px/1.15 var(--ms-font); --fvs: var(--fv-head); font-variant-numeric: tabular-nums; }
+    .calc-box dl { margin: 0; }
+    @media (min-width: 760px) { .calc-grid { grid-template-columns: 1.2fr 1fr; gap: 24px; } }
+
+    /* The desk, step by step */
+    .desk { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 0; counter-reset: d; }
+    .desk li { position: relative; padding: 0 0 18px 46px; counter-increment: d; }
+    .desk li::before { content: counter(d); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--paper); border: 2px solid var(--rule); font: 700 13px/1 var(--ms-font); --fvs: var(--fv-label); transition: background .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease), transform .4s var(--pop); }
+    .desk li::after { content: ""; position: absolute; left: 15px; top: 34px; bottom: 2px; width: 2px; background: var(--rule); }
+    .desk li:last-child::after { display: none; }
+    .desk li.lit::before { background: var(--we); border-color: var(--we); color: #fff; transform: scale(1.08); }
+    .desk b { display: block; font-weight: 600; }
+    .desk span { color: var(--soft); font-size: 15px; }
+    .proof { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 0; padding: 0; list-style: none; }
+    .proof li { border: 1px solid var(--rule); border-radius: 999px; padding: 8px 14px; font-size: 14px; background: var(--paper); }
+    .proof b { color: var(--we); font-weight: 600; }
+
+    .inside { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 8px; }
+    .inside article { border-top: 2px solid var(--we); padding-top: 10px; }
+    .inside h3 { font-size: 20px; margin-bottom: 4px; --fvs: var(--fv-head); }
+    .inside p { margin: 0; color: var(--soft); font-size: 15.5px; }
+    @media (min-width: 760px) { .inside { grid-template-columns: 1fr 1fr 1fr; gap: 22px; } }
+
+    .grant { border-left: 4px solid var(--they); padding: 2px 0 2px 14px; margin: 0 0 16px; max-width: 62ch; }
+    .grant p { margin: 0 0 8px; }
+    .cta { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; background: var(--red); color: #fff; border-radius: 999px; text-decoration: none; font: 600 16px/1 var(--ms-font); }
+    .cta:hover { background: var(--red-hover); color: #fff; }
+    .sources { font-size: 13px; color: var(--soft); max-width: 70ch; }
+    .sources a { color: var(--they); word-break: break-word; }
+    footer { padding: 18px 0 40px; border-top: 1px solid var(--rule); }
+    @media (prefers-reduced-motion: reduce) { .lane li::before, .desk li::before { transition: none; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header>
+    <a class="wordmark" href="../" aria-label="Meissner.Services home">
+      <img class="ms-on-cream" src="../brand/echo-slash-motion.svg" alt="" width="92" height="41" />
+      <img class="ms-on-dark" src="../diagram/stages-motion-on-dark.svg" alt="" width="92" height="41" />
+      MEISSNER<span>.</span>SERVICES
+    </a>
+    <a class="header-write" href="#write">Write to us</a>
+  </header>
+
+  <main id="main">
+    <section aria-labelledby="h1">
+      <p class="eyebrow">Multiply Academy or Meissner.Services</p>
+      <h1 id="h1">Learn to run the AI, or <em>hand us the job.</em></h1>
+      <p class="vs-lede"><b>Multiply Academy trains your people to work with AI. We are the AI team that does the work.</b> Both are honest offers. Send one job down each route and see who does what.</p>
+
+      <div class="race" id="race" aria-label="One job, two routes">
+        <div class="race-tabs" role="group" aria-label="Which job">
+          <button type="button" id="tab-first" aria-pressed="true">Your first job</button>
+          <button type="button" id="tab-next" aria-pressed="false">Every job after</button>
+        </div>
+        <div class="lanes">
+          <div class="lane they">
+            <h3>With Multiply</h3>
+            <ol id="lane-they"><li><span>Seven modules</span><small>every exercise is real work from their job</small></li><li><span>25 to 35 hours</span><small>as part of the day job</small></li><li><span>A paid Claude plan</span><small>yours, for each person</small></li><li><span>Your person does the job</span><small>now, and every job after</small></li></ol>
+          </div>
+          <div class="lane we">
+            <h3>With us</h3>
+            <ol id="lane-we"><li><span>You email us the job</span><small>or text it</small></li><li><span>We do it</span><small>on our accounts</small></li><li><span>You read it and say yes</span></li></ol>
+          </div>
+        </div>
+        <div class="race-foot">
+          <p class="tally"><b id="tally-they">25 to 35 hours</b><span id="tally-they-l">of each person's time in the programme, spent on real work from their own job, by Multiply's estimate</span></p>
+          <p class="tally"><b id="tally-we">One email</b><span id="tally-we-l">and one yes when you have read the result</span></p>
+        </div>
+        <button type="button" class="race-again" id="race-again">Run it again</button>
+      </div>
+      <p class="fine">Multiply's steps and figures are from its public pages, read on Dec. 4, 2026. Each one is quoted with its source in the chart below.</p>
+    </section>
+
+    <section aria-labelledby="chart-h">
+      <p class="eyebrow">Side by side</p>
+      <h2 id="chart-h">The same ten questions, asked of both.</h2>
+      <p class="vs-sub">Multiply's answers are its own words. Tap <i>source</i> to see the page each one comes from. Ours describe how our team runs today.</p>
+
+      <div class="chart">
+        <div class="row"><h3>What you are buying</h3><div class="cells">
+          <div class="cell they"><p class="who">Multiply Academy</p><p class="big">A training programme.</p><p><q>Multiply Academy is an AI training company that helps businesses grow by teaching their people to have AI do the work.</q></p>
+            <details class="src"><summary>source</summary><span><a href="https://multiply.academy/about" rel="noopener">multiply.academy/about</a></span></details></div>
+          <div class="cell we"><p class="who">Meissner.Services</p><p class="big">The finished work.</p><p>You send a job. A team of AI agents, with an experienced developer accountable for the quality, does it and sends it back for your yes.</p></div>
+        </div></div>
+
+        <div class="row"><h3>Who does the work afterwards</h3><div class="cells">
+          <div class="cell they"><p class="who">Multiply Academy</p><p class="big">Your people.</p><p>Multiply says so plainly: <q>If you want AI to be someone else's job, with a central team doing it for your people, the programme won't stick.</q></p>
+            <details class="src"><summary>source</summary><span><a href="https://multiply.academy/the-programme" rel="noopener">multiply.academy/the-programme</a></span></details></div>
+          <div class="cell we"><p class="who">Meissner.Services</p><p class="big">We do.</p><p>That central team is us. Your people keep their day jobs and read the result.</p></div>
+        </div></div>
+
+        <div class="row"><h3>Your time</h3><div class="cells">
+          <div class="cell they"><p class="who">Multiply Academy</p><p class="big">25 to 35 hours a person.</p><p><q>It takes about 25 to 35 hours in all, as part of the day job. A coached group that takes a module every two weeks finishes in about fourteen weeks.</q></p>
+            <details class="src"><summary>source</summary><span><a href="https://multiply.academy/the-programme" rel="noopener">multiply.academy/the-programme</a></span></details></div>
+          <div class="cell we"><p class="who">Meissner.Services</p><p class="big">An email or a text.</p><p>Write to us the way you would write to a colleague. We answer in writing the same day.</p></div>
+        </div></div>
+
+        <div class="row"><h3>AI accounts and usage</h3><div class="cells">
+          <div class="cell they"><p class="who">Multiply Academy</p><p class="big">Yours, on top of the fee.</p><p><q>It needs a paid Claude plan.</q> Multiply puts the Team plan at about $20 a person a month, paid yearly, and a premium seat at about $100 a month.</p>
+            <details class="src"><summary>source</summary><span><a href="https://multiply.academy/" rel="noopener">multiply.academy</a></span></details></div>
+          <div class="cell we"><p class="who">Meissner.Services</p><p class="big">Ours. You need none.</p><p>The work runs on our accounts. We watch the usage and move an agent to an account with room before one runs out.</p></div>
+        </div></div>
+
+        <div class="row"><h3>Which models</h3><div class="cells">
+          <div class="cell they"><p class="who">Multiply Academy</p><p class="big">One tool, taught well.</p><p><q>We teach the programme on Claude Code, an AI tool from Anthropic.</q> It says the programme can be adapted to another tool, such as OpenAI's Codex or GitHub Copilot CLI.</p>
+            <details class="src"><summary>source</summary><span><a href="https://multiply.academy/the-programme" rel="noopener">multiply.academy/the-programme</a></span></details></div>
+          <div class="cell we"><p class="who">Meissner.Services</p><p class="big">Three model families at once.</p><p>Eleven agents run across models from Anthropic, OpenAI and Google. The strongest models take the judgment; cheaper ones take the lookups and counts. The reviewer usually runs on a different model from the writer.</p></div>
+        </div></div>
+
+        <div class="row"><h3>When the models change</h3><div class="cells">
+          <div class="cell they"><p class="who">Multiply Academy</p><p class="big">Your people adapt.</p><p><q>Your people learn what to tell it, and that skill doesn't depend on one model.</q> On updates: <q>We expect to offer a lower-priced renewal for platform updates. It doesn't exist yet, and nothing in the programme depends on it.</q></p>
+            <details class="src"><summary>source</summary><span><a href="https://multiply.academy/" rel="noopener">multiply.academy</a></span></details></div>
+          <div class="cell we"><p class="who">Meissner.Services</p><p class="big">You notice nothing.</p><p>You keep writing to the same colleague. We work the new model in behind the address you already use.</p></div>
+        </div></div>
+
+        <div class="row"><h3>Memory that lasts</h3><div class="cells">
+          <div class="cell they"><p class="who">Multiply Academy</p><p class="big">A folder each person keeps.</p><p><q>Each person builds a folder of notes on their own computer that both they and their AI read and add to. We call it a shared brain.</q> It is yours: <q>ordinary text files, so other AI tools can read them too.</q></p>
+            <details class="src"><summary>source</summary><span><a href="https://multiply.academy/" rel="noopener">multiply.academy</a></span></details></div>
+          <div class="cell we"><p class="who">Meissner.Services</p><p class="big">Kept for you, and kept fresh.</p><p>Every agent has a personnel file: its duties, its voice and what it has learned, backed by more than 16,000 work journals. A shared library of 163 cards holds what the whole team knows, and most carry a review-by date.</p></div>
+        </div></div>
+
+        <div class="row"><h3>Your systems</h3><div class="cells">
+          <div class="cell they"><p class="who">Multiply Academy</p><p class="big">Optional, and yours to set up.</p><p><q>Out of the box there are no connections.</q> Its tool <q>can optionally connect to other systems</q>.</p>
+            <details class="src"><summary>source</summary><span><a href="https://multiply.academy/security" rel="noopener">multiply.academy/security</a></span></details></div>
+          <div class="cell we"><p class="who">Meissner.Services</p><p class="big">We work inside them.</p><p>WordPress today. See the magazine example below: its posts are scheduled in its own WordPress, under a user it gave us.</p></div>
+        </div></div>
+
+        <div class="row"><h3>Pages, video and hosting</h3><div class="cells">
+          <div class="cell they"><p class="who">Multiply Academy</p><p class="big">Not part of the programme.</p><p>Its public pages describe training, coaching and a dashboard for teams. They do not offer to build or host things for you.</p>
+            <details class="src"><summary>source</summary><span><a href="https://multiply.academy/the-programme" rel="noopener">multiply.academy/the-programme</a></span></details></div>
+          <div class="cell we"><p class="who">Meissner.Services</p><p class="big">Made and hosted by us.</p><p>Review pages, how-to videos with narration, and images, kept on Amazon Web Services and Cloudflare accounts that we run.</p></div>
+        </div></div>
+
+        <div class="row"><h3>Price</h3><div class="cells">
+          <div class="cell they"><p class="who">Multiply Academy</p><p class="big">$3,500 a person.</p><p><q>$3,500 per person, one-time.</q> Registered charities and non-profits pay $2,000. Later groups cost less for each person, by agreement.</p>
+            <details class="src"><summary>source</summary><span><a href="https://multiply.academy/" rel="noopener">multiply.academy</a></span></details></div>
+          <div class="cell we"><p class="who">Meissner.Services</p><p class="big">You name it, job by job.</p><p>Give us your price. If we think we can do it, you pay 25% to start and 75% when you're happy.</p></div>
+        </div></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="calc-h">
+      <p class="eyebrow">Their numbers, your headcount</p>
+      <h2 id="calc-h">What training the first group costs.</h2>
+      <div class="calc">
+        <label for="people">People you would train: <output class="n" id="people-out" for="people">4</output></label>
+        <input type="range" id="people" min="1" max="12" step="1" value="4" />
+        <div class="calc-grid">
+          <div class="calc-box"><dl>
+            <dt>Programme fee, at $3,500 a person</dt><dd id="c-fee">$14,000</dd>
+            <dt>Working hours, at 25 to 35 a person</dt><dd id="c-hours">100 to 140 hours</dd>
+            <dt>Claude plans for the first year, at about $20 to $100 a person a month</dt><dd id="c-subs">$960 to $4,800</dd>
+          </dl>
+          <p class="fine" id="c-coach">Coached sessions are included: Multiply's checkout says coaching comes with a first group of four or more.</p></div>
+          <div class="calc-box we"><dl>
+            <dt>With us, to start</dt><dd>$0 and no training</dd>
+            <dt>Then, for each job</dt><dd>Your price: 25% to start, 75% when you're happy</dd>
+          </dl></div>
+        </div>
+        <p class="fine">Multiply's figures, from <a href="https://multiply.academy/" rel="noopener">multiply.academy</a>, <a href="https://multiply.academy/the-programme" rel="noopener">/the-programme</a> and <a href="https://multiply.academy/buy" rel="noopener">/buy</a>, read Dec. 4, 2026. Charities pay $2,000 a person, and later groups pay less. Its pages also list a dictation tool, Wispr Flow, at about $12 a month.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="grant-h">
+      <p class="eyebrow">Where Multiply is right, and where we part</p>
+      <h2 id="grant-h">The AI will teach you <em>the AI.</em></h2>
+      <div class="grant">
+        <p><b>Granted:</b> knowing what to ask is worth something, and a team that learns it keeps the skill. If you want every person in the company fluent, a programme like Multiply's is built for that, and what they build <q>belongs to you</q>.</p>
+      </div>
+      <p class="vs-sub"><b>Our view:</b> today's models already show you how to use them, and they will help you find the questions too, for the price of the plan you may already have. So keep your own AI for the daily chat. Send us the work that has to be right, on time, and inside your systems.</p>
+      <p class="vs-sub">We run the hard steps on the strongest models and the routine ones on cheaper models. That mix is how a job costs less than running all of it on the newest model through your own plan.</p>
+    </section>
+
+    <section aria-labelledby="desk-h">
+      <p class="eyebrow">A working example</p>
+      <h2 id="desk-h">A trade magazine's release desk, run by email.</h2>
+      <p class="vs-sub">InPark Magazine covers the attractions industry. Its publisher forwards the press releases he wants to run. This is everything he does, and everything we do.</p>
+      <ol class="desk" id="desk">
+        <li><b>He forwards a press release.</b><span>To our team address, from his own mail. Nothing to install.</span></li>
+        <li><b>We edit it to his house rules.</b><span>Business readers first, hype out, unbacked claims checked against an independent source.</span></li>
+        <li><b>He reads a review page.</b><span>Every cut is marked, with the clean version one tap away.</span></li>
+        <li><b>He replies “Approved.”</b><span>Or names a time, or asks for a change. He changed one of his house rules by reply, and it is the desk’s rule now.</span></li>
+        <li><b>It is scheduled in his WordPress.</b><span>With his categories, his tags and the photo, under a user he gave us.</span></li>
+        <li><b>The caption goes out on the magazine's LinkedIn page.</b><span>Linked to the live story.</span></li>
+      </ol>
+      <ul class="proof">
+        <li><b>14</b> releases through the desk so far</li>
+        <li>Approved at <b>3:32 PM</b>, live at <b>4:30 PM</b> the same day</li>
+        <li>His accounts used for the AI: <b>none</b></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="inside-h">
+      <p class="eyebrow">What is behind the address</p>
+      <h2 id="inside-h">One colleague to write to. A whole team answering.</h2>
+      <div class="inside">
+        <article><h3>Models, balanced</h3><p>Anthropic, OpenAI and Google models side by side. A second agent, usually on a different model, reviews anything that carries money, your data, or words your customers will read.</p></article>
+        <article><h3>Memory, on file</h3><p>Personnel files, journals and library cards are plain files. A new model reads them on its first day, so nothing you told us is lost when the models change.</p></article>
+        <article><h3>Reach us your way</h3><p>Email or text. Use your own AI for everything else.</p></article>
+      </div>
+    </section>
+
+    <section aria-labelledby="write-h" id="write">
+      <p class="eyebrow">Try the other route</p>
+      <h2 id="write-h">Send one job and name your price.</h2>
+      <p class="vs-sub">If we think we can do it, we say so in writing the same day.</p>
+      <a class="cta" href="mailto:team@meissner.services?subject=One%20job%20for%20your%20team">Write to team@meissner.services</a>
+    </section>
+  </main>
+
+  <footer>
+    <p class="sources">Multiply Academy is a separate company and has no connection to Meissner.Services. Its side of this page quotes or summarises its own public pages as read on Dec. 4, 2026: <a href="https://multiply.academy/" rel="noopener">multiply.academy</a>, <a href="https://multiply.academy/the-programme" rel="noopener">/the-programme</a>, <a href="https://multiply.academy/about" rel="noopener">/about</a>, <a href="https://multiply.academy/security" rel="noopener">/security</a> and <a href="https://multiply.academy/buy" rel="noopener">/buy</a>. Check its site for current terms. Our side describes how our team runs on that date.</p>
+  </footer>
+
+  <script>
+    (() => {
+      const lanes = {
+        first: {
+          they: [['Seven modules', 'every exercise is real work from their job'], ['25 to 35 hours', 'as part of the day job'], ['A paid Claude plan', 'yours, for each person'], ['Your person does the job', 'now, and every job after']],
+          we: [['You email us the job', 'or text it'], ['We do it', 'on our accounts'], ['You read it and say yes', '']],
+          tally: ['25 to 35 hours', 'of each person’s time in the programme, spent on real work from their own job, by Multiply’s estimate', 'One email', 'and one yes when you have read the result']
+        },
+        next: {
+          they: [['Your person opens their AI', 'trained now, and faster for it'], ['They do the job', 'their hours, their plan’s usage'], ['They check it themselves', '']],
+          we: [['You email us the job', 'or text it'], ['We do it', 'a second agent reviews it'], ['You read it and say yes', '']],
+          tally: ['Their hours', 'every time, on top of the day job', 'One email', 'every time']
+        }
+      };
+      const $ = (id) => document.getElementById(id);
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let mode = 'first', timers = [];
+      const fill = (ol, steps) => { ol.innerHTML = steps.map(([a, b]) => `<li><span>${a}</span>${b ? `<small>${b}</small>` : ''}</li>`).join(''); };
+      const draw = () => {
+        const m = lanes[mode];
+        fill($('lane-they'), m.they); fill($('lane-we'), m.we);
+        $('tally-they').textContent = m.tally[0]; $('tally-they-l').textContent = m.tally[1];
+        $('tally-we').textContent = m.tally[2]; $('tally-we-l').textContent = m.tally[3];
+      };
+      // Both lanes step at the same pace: the picture compares the steps and who takes them, not speed.
+      const run = () => {
+        timers.forEach(clearTimeout); timers = [];
+        document.querySelectorAll('.lane li').forEach((li) => li.classList.remove('on', 'done'));
+        if (still) return;
+        const walk = (id, gap) => [...$(id).children].forEach((li, i, all) => timers.push(setTimeout(() => {
+          li.classList.add('on'); if (i === all.length - 1) li.classList.add('done');
+        }, 500 + i * gap)));
+        walk('lane-we', 900);
+        walk('lane-they', 900);
+      };
+      const pick = (next) => {
+        mode = next;
+        $('tab-first').setAttribute('aria-pressed', String(mode === 'first'));
+        $('tab-next').setAttribute('aria-pressed', String(mode === 'next'));
+        draw(); run();
+      };
+      $('tab-first').addEventListener('click', () => pick('first'));
+      $('tab-next').addEventListener('click', () => pick('next'));
+      $('race-again').addEventListener('click', run);
+      if (still) $('race-again').hidden = true;
+      const seen = (el, fn) => {
+        if (!('IntersectionObserver' in window)) return fn();
+        const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.disconnect(); fn(); } }), { threshold: 0.35 });
+        io.observe(el);
+      };
+      seen($('race'), run);
+
+      // Their numbers, your headcount.
+      const usd = (n) => '$' + n.toLocaleString('en-US');
+      const people = $('people');
+      const calc = () => {
+        const n = Number(people.value);
+        $('people-out').textContent = n;
+        $('c-fee').textContent = usd(n * 3500);
+        $('c-hours').textContent = `${n * 25} to ${n * 35} hours`;
+        $('c-subs').textContent = `${usd(n * 240)} to ${usd(n * 1200)}`;
+        $('c-coach').textContent = n >= 4
+          ? 'Coached sessions are included: Multiply’s checkout says coaching comes with a first group of four or more.'
+          : 'No coached sessions at this size: Multiply says one person, or a team of two or three, gets the same programme without them.';
+      };
+      people.addEventListener('input', calc); calc();
+
+      // The desk lights its steps in order as it comes into view.
+      seen($('desk'), () => [...$('desk').children].forEach((li, i) => setTimeout(() => li.classList.add('lit'), still ? 0 : 250 + i * 420)));
+    })();
+  </script>
+</body>
+</html>
